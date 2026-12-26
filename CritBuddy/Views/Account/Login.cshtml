@@ -1,0 +1,24 @@
+﻿@model CritBuddy.Models.ViewModels.LoginRequest
+@{
+    ViewData["Title"] = "Sign in";
+}
+
+<div class="row justify-content-center py-5">
+    <div class="col-md-5">
+        <h1 class="mb-4">Sign in to CritBuddy</h1>
+
+        <form method="post">
+            <div asp-validation-summary="All" class="text-danger"></div>
+            <div class="mb-3">
+                <label class="form-label" asp-for="Email"></label>
+                <input class="form-control" type="email" asp-for="Email" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label" asp-for="Password"></label>
+                <input class="form-control" type="password" asp-for="Password" />
+            </div>
+
+            <button type="submit" class="btn btn-dark">Sign in</button>
+        </form>
+    </div>
+</div>

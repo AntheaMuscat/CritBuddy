@@ -6,9 +6,10 @@ namespace CritBuddy
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
+
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
@@ -22,6 +23,11 @@ namespace CritBuddy
                 .AddEntityFrameworkStores<CritBuddyDbContext>();
 
             var app = builder.Build();
+
+            using (var scope = app.Services.CreateScope())
+            {
+                await TestAccounts.CreateAsync(scope.ServiceProvider, app.Configuration);
+            }
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())

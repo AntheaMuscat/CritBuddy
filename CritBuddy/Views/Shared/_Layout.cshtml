@@ -26,6 +26,19 @@
                             <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
                         </li>
                     </ul>
+
+                    @* Sign in / sign out *@
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <form class="d-flex align-items-center" asp-controller="Account" asp-action="Logout" method="post">
+                            <span class="me-3">@User.Identity.Name</span>
+                            <button type="submit" class="btn btn-outline-dark btn-sm">Sign out</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <a class="btn btn-dark btn-sm" asp-controller="Account" asp-action="Login">Sign in</a>
+                    }
                 </div>
             </div>
         </nav>
