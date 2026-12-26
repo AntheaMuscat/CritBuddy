@@ -22,6 +22,22 @@ namespace CritBuddy
             builder.Services.AddIdentity<IdentityUser, IdentityRole>()
                 .AddEntityFrameworkStores<CritBuddyDbContext>();
 
+            // The API returns 401 instead of redirecting to the sign-in page
+            builder.Services.ConfigureApplicationCookie(options =>
+            {
+                options.Events.OnRedirectToLogin = context =>
+                {
+                    if (context.Request.Path.StartsWithSegments("/api"))
+                    {
+                        context.Response.StatusCode = StatusCodes.Status401Unauthorized;
+                        return context.Response.WriteAsJsonAsync(new { error = "Please sign in first." });
+                    }
+
+                    context.Response.Redirect(context.RedirectUri);
+                    return Task.CompletedTask;
+                };
+            });
+
             var app = builder.Build();
 
             using (var scope = app.Services.CreateScope())
