@@ -2,6 +2,7 @@ using CritBuddy.Data;
 using Microsoft.AspNetCore.Identity;      
 using Microsoft.EntityFrameworkCore;
 using CritBuddy.Repositories;
+using CritBuddy.Services;
 
 namespace CritBuddy
 {
@@ -40,6 +41,9 @@ namespace CritBuddy
             });
 
             builder.Services.AddScoped<IImageRepository, CloudinaryImageRepository>();
+
+            builder.Services.AddScoped<IDesignCritic, CodexDesignCritic>();
+            builder.Services.AddScoped<ICritiqueRepository, CritiqueRepository>();
 
             var app = builder.Build();
 
