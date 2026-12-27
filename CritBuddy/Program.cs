@@ -1,6 +1,7 @@
 using CritBuddy.Data;                     
 using Microsoft.AspNetCore.Identity;      
-using Microsoft.EntityFrameworkCore;       
+using Microsoft.EntityFrameworkCore;
+using CritBuddy.Repositories;
 
 namespace CritBuddy
 {
@@ -37,6 +38,8 @@ namespace CritBuddy
                     return Task.CompletedTask;
                 };
             });
+
+            builder.Services.AddScoped<IImageRepository, CloudinaryImageRepository>();
 
             var app = builder.Build();
 

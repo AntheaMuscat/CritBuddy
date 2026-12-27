@@ -1,4 +1,5 @@
-﻿using CritBuddy.Services;
+﻿using CritBuddy.Repositories;
+using CritBuddy.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -9,6 +10,13 @@ namespace CritBuddy.Controllers
     [Authorize]
     public class AnalyseController : ControllerBase
     {
+        private readonly IImageRepository imageRepository;
+
+        public AnalyseController(IImageRepository imageRepository)
+        {
+            this.imageRepository = imageRepository;
+        }
+
         [HttpPost]
         public IActionResult Analyse(IFormFile? image)
         {
@@ -16,8 +24,13 @@ namespace CritBuddy.Controllers
             if (error != null)
                 return BadRequest(new { error });
 
-            // Cloudinary and Codex CLI come next
-            return Ok(new { message = "Image accepted." });
+            var imagePublicId = imageRepository.Upload(image!);
+            if (imagePublicId == null)
+                return StatusCode(StatusCodes.Status503ServiceUnavailable,
+                    new { error = "Cloudinary is unavailable. Please try again later." });
+
+            // Codex CLI comes next
+            return Ok(new { imagePublicId });
         }
     }
 }
