@@ -1,0 +1,82 @@
+﻿@{
+    ViewData["Title"] = "New critique";
+}
+
+<div class="row justify-content-center py-4">
+    <div class="col-md-8 col-lg-6">
+        <h1>Get a critique</h1>
+        <p class="text-muted">Upload a poster or interface design to get feedback on contrast, hierarchy and layout.</p>
+
+        <div id="error" class="alert alert-danger d-none" role="alert"></div>
+
+        <form id="critique-form">
+            <div class="mb-3">
+                <label class="form-label" for="designName">Design name</label>
+                <input class="form-control" type="text" id="designName" name="designName" maxlength="100" placeholder="Vinyl Room poster" />
+                <div class="form-text">Use the same name for each draft of a design.</div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="image">Image (JPG or PNG, up to 5 MB)</label>
+                <input class="form-control" type="file" id="image" name="image" accept="image/jpeg,image/png" />
+            </div>
+
+            <img id="preview" class="img-fluid rounded border mb-3 d-none" style="max-height:320px" alt="Preview of your design" />
+
+            <button id="submit" type="submit" class="btn btn-dark w-100">Critique my design</button>
+        </form>
+
+        <div id="progress" class="text-center py-3 d-none" role="status">
+            <div class="spinner-border" aria-hidden="true"></div>
+            <p class="mt-2 mb-0">Critiquing your design. This usually takes about 30 seconds.</p>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const form = document.getElementById("critique-form");
+        const imageInput = document.getElementById("image");
+        const preview = document.getElementById("preview");
+        const errorBox = document.getElementById("error");
+        const progress = document.getElementById("progress");
+        const submitButton = document.getElementById("submit");
+
+        function showError(message) {
+            errorBox.textContent = message;
+            errorBox.classList.remove("d-none");
+        }
+
+        function setBusy(busy) {
+            submitButton.disabled = busy;
+            progress.classList.toggle("d-none", !busy);
+        }
+
+        imageInput.addEventListener("change", () => {
+            const file = imageInput.files[0];
+            const canPreview = file && file.type.startsWith("image/");
+            preview.classList.toggle("d-none", !canPreview);
+            if (canPreview) preview.src = URL.createObjectURL(file);
+        });
+
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            errorBox.classList.add("d-none");
+            setBusy(true);
+
+            try {
+                // The browser sends the session cookie automatically
+                const response = await fetch("/api/analyse", { method: "POST", body: new FormData(form) });
+                const result = await response.json();
+
+                if (response.ok) {
+                    window.location.href = "/Critiques/Details/" + result.id;
+                    return;
+                }
+                showError(result.error);
+            } catch {
+                showError("Something went wrong. Please try again.");
+            }
+            setBusy(false);
+        });
+    </script>
+}
