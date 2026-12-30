@@ -18,5 +18,10 @@ namespace CritBuddy.Repositories
             critBuddyDbContext.SaveChanges();
             return critique;
         }
+
+        public Critique? Get(Guid id, string userId)
+        {
+            return critBuddyDbContext.Critiques.FirstOrDefault(c => c.Id == id && c.UserId == userId);
+        }
     }
 }

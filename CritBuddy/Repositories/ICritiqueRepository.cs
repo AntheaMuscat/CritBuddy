@@ -5,5 +5,6 @@ namespace CritBuddy.Repositories
     public interface ICritiqueRepository
     {
         Critique Add(Critique critique);
+        Critique? Get(Guid id, string userId);
     }
 }

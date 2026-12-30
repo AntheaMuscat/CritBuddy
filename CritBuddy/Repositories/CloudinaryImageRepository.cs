@@ -14,6 +14,12 @@ namespace CritBuddy.Repositories
             this.logger = logger;
         }
 
+        public string GetUrl(string publicId, string transformation)
+        {
+            var cloudName = configuration.GetSection("Cloudinary")["CloudName"];
+            return $"https://res.cloudinary.com/{cloudName}/image/upload/{transformation}/v1/{publicId}";
+        }
+
         public string? Upload(IFormFile file)
         {
             try

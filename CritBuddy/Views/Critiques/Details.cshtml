@@ -1,0 +1,52 @@
+﻿@model CritBuddy.Models.ViewModels.CritiqueDetails
+@{
+    ViewData["Title"] = Model.Critique.DesignName;
+    var topics = new[]
+    {
+        (Name: "Contrast", Comment: Model.Critique.ContrastComment, Fix: Model.Critique.ContrastFix),
+        (Name: "Hierarchy", Comment: Model.Critique.HierarchyComment, Fix: Model.Critique.HierarchyFix),
+        (Name: "Layout", Comment: Model.Critique.LayoutComment, Fix: Model.Critique.LayoutFix)
+    };
+}
+
+<div class="py-4">
+    <h1>@Model.Critique.DesignName</h1>
+    <p class="text-muted">Critiqued on @Model.Critique.CreatedDate.ToString("d MMMM yyyy")</p>
+
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <img id="design" class="img-fluid rounded border" src="@Model.ImageUrl"
+                 data-normal="@Model.ImageUrl" data-squint="@Model.SquintUrl" alt="@Model.Critique.DesignName" />
+            <button id="squint" type="button" class="btn btn-outline-dark mt-3" aria-pressed="false">Squint view</button>
+            <p class="form-text">Squint view blurs your design and removes colour. Whatever still stands out is what people notice first.</p>
+        </div>
+
+        <div class="col-lg-6">
+            @foreach (var topic in topics)
+            {
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <h2 class="h5">@topic.Name</h2>
+                        <p>@topic.Comment</p>
+                        <p class="mb-0"><strong>Try this:</strong> @topic.Fix</p>
+                    </div>
+                </div>
+            }
+            <a class="btn btn-dark" asp-controller="Critiques" asp-action="Add">Critique another design</a>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const design = document.getElementById("design");
+        const squintButton = document.getElementById("squint");
+
+        squintButton.addEventListener("click", () => {
+            const squinting = squintButton.getAttribute("aria-pressed") === "true";
+            design.src = squinting ? design.dataset.normal : design.dataset.squint;
+            squintButton.setAttribute("aria-pressed", String(!squinting));
+            squintButton.textContent = squinting ? "Squint view" : "Normal view";
+        });
+    </script>
+}
