@@ -6,5 +6,7 @@ namespace CritBuddy.Repositories
     {
         Critique Add(Critique critique);
         Critique? Get(Guid id, string userId);
+
+        IEnumerable<Critique> GetAll(string userId);
     }
 }

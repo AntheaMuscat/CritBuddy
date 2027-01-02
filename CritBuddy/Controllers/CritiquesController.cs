@@ -25,6 +25,20 @@ namespace CritBuddy.Controllers
             return View();
         }
 
+        // The history page, showing only the signed-in user's critiques
+        [HttpGet]
+        public IActionResult List()
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier)!;
+            var items = critiqueRepository.GetAll(userId).Select(c => new CritiqueListItem
+            {
+                Critique = c,
+                // A 300 x 300 thumbnail, cropped from the top of the design
+                ThumbnailUrl = imageRepository.GetUrl(c.ImagePublicId, "c_fill,g_north,w_300,h_300")
+            });
+            return View(items);
+        }
+
         // One saved critique, only for the user who owns it
         [HttpGet]
         public IActionResult Details(Guid id)

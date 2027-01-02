@@ -1,0 +1,40 @@
+﻿@model IEnumerable<CritBuddy.Models.ViewModels.CritiqueListItem>
+@{
+    ViewData["Title"] = "My history";
+
+    // Put drafts with the same design name together, newest design first
+    var designs = Model
+        .GroupBy(i => i.Critique.DesignName, StringComparer.OrdinalIgnoreCase)
+        .OrderByDescending(d => d.Max(i => i.Critique.CreatedDate));
+}
+
+<div class="py-4">
+    <h1>My history</h1>
+
+    @if (!Model.Any())
+    {
+        <p class="text-muted">You haven't critiqued any designs yet.</p>
+        <a class="btn btn-dark" asp-controller="Critiques" asp-action="Add">Get your first critique</a>
+    }
+
+    @foreach (var design in designs)
+    {
+        var draftNumber = 1;
+        <h2 class="h4 mt-4">@design.Key</h2>
+        <div class="row g-3">
+            @foreach (var item in design.OrderBy(i => i.Critique.CreatedDate))
+            {
+                <div class="col-6 col-md-4 col-lg-3">
+                    <a class="card h-100 text-decoration-none text-dark" asp-controller="Critiques" asp-action="Details" asp-route-id="@item.Critique.Id">
+                        <img class="card-img-top" src="@item.ThumbnailUrl" alt="@design.Key, draft @draftNumber" />
+                        <div class="card-body">
+                            <strong>Draft @draftNumber</strong>
+                            <div class="text-muted small">@item.Critique.CreatedDate.ToString("d MMMM yyyy")</div>
+                        </div>
+                    </a>
+                </div>
+                draftNumber++;
+            }
+        </div>
+    }
+</div>
