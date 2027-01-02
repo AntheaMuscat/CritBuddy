@@ -1,22 +1,379 @@
-html {
-  font-size: 14px;
+@import url("https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600;700&display=swap");
+
+:root {
+    --title-font: "Young Serif";
+    --title-weight: 400;
+    --title-spacing: -0.02em;
+    --body-font: "Figtree";
+    --page: #2b1230;
+    --ink: #ffe6d1;
+    --soft-ink: #d9b6c4;
+    --line: #7d5480;
+    --menu: #2b1230;
+    --menu-ink: #ffe6d1;
+    --hero: #2b1230;
+    --hero-ink: #ffe6d1;
+    --accent: #ff8aa8;
+    --accent-hover: #ffa9c0;
+    --accent-ink: #2b1230;
+    --focus: #ffc27a;
+    --card: #43204a;
+    --card-ink: #ffe6d1;
+    --card-accent: #ffa9c0;
+    --round: 99px;
+    --corner: 14px;
+    --poster: #ff8aa8;
+    --poster-ink: #2b1230;
+    --poster-sun: #ffc27a;
+    --poster-small: #a5b5ff;
+    --demo-a: #43204a;
+    --demo-a-low: #5b3462;
+    --demo-a-high: #ffe6d1;
+    --demo-b: #ffc27a;
+    --demo-b-ink: #2b1230;
+    --demo-c: #ff8aa8;
+    --demo-c-ink: #2b1230;
 }
 
-@media (min-width: 768px) {
-  html {
+html {
+    position: relative;
+    min-height: 100%;
     font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
 }
 
 body {
-  margin-bottom: 60px;
+    margin-bottom: 60px;
+    background: var(--page);
+    color: var(--ink);
+    font-family: var(--body-font), system-ui, sans-serif;
+    overflow-x: clip;
 }
+
+h1, h2, h3, .h4, .h5, .navbar-brand, .poster-title, .demo {
+    font-family: var(--title-font), system-ui, sans-serif;
+    font-weight: var(--title-weight);
+    letter-spacing: var(--title-spacing);
+}
+
+h1 {
+    font-size: clamp(2.5rem, 6vw, 4.25rem);
+    line-height: 1;
+    text-wrap: balance;
+}
+
+.text-muted, .form-text {
+    color: var(--soft-ink) !important;
+}
+
+/* Menu and footer */
+.navbar.bg-white {
+    background: var(--menu) !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    margin-bottom: 0 !important;
+    padding-block: 1rem;
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+}
+
+.navbar .navbar-brand, .navbar .nav-link.text-dark, .navbar span {
+    color: var(--menu-ink) !important;
+}
+
+.navbar .nav-link:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 6px;
+}
+
+.navbar .btn {
+    background: transparent;
+    color: var(--menu-ink);
+    border: 2px solid var(--menu-ink);
+}
+
+    .navbar .btn:hover {
+        background: var(--menu-ink);
+        color: var(--menu);
+    }
+/* White box keeps the menu icon visible on dark colours */
+.navbar-toggler {
+    background: #fff;
+}
+
+.footer {
+    border: 0 !important;
+    color: var(--soft-ink) !important;
+}
+
+    .footer a {
+        color: inherit;
+    }
+
+/* Buttons, inputs and cards */
+.btn {
+    border-radius: var(--round);
+    font-weight: 700;
+    padding-inline: 1.25rem;
+}
+
+.btn-dark {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+}
+
+    .btn-dark:hover, .btn-dark:disabled {
+        background: var(--accent-hover);
+        border-color: var(--accent-hover);
+        color: var(--accent-ink);
+    }
+
+.btn-outline-dark {
+    border: 2px solid var(--ink);
+    color: var(--ink);
+}
+
+    .btn-outline-dark:hover {
+        background: var(--ink);
+        color: var(--page);
+    }
+
+.form-control {
+    background: var(--card);
+    color: var(--card-ink);
+    border: 2px solid var(--line);
+    border-radius: calc(var(--corner) / 2);
+    padding: .7rem 1rem;
+}
+
+    .form-control:focus {
+        background: var(--card);
+        color: var(--card-ink);
+    }
+
+    .form-control::placeholder {
+        color: inherit;
+        opacity: .6;
+    }
+
+    .form-control::file-selector-button {
+        background: var(--demo-b) !important;
+        color: var(--demo-b-ink);
+        font-weight: 700;
+    }
+
+.text-danger {
+    color: var(--card-accent) !important;
+}
+
+.alert-danger {
+    background: var(--demo-b);
+    border: 0;
+    color: var(--demo-b-ink);
+    font-weight: 600;
+}
+
+.card {
+    background: var(--card);
+    border: 0;
+    border-radius: var(--corner);
+    overflow: hidden;
+}
+
+    .card, .card.text-dark, .card .text-muted {
+        color: var(--card-ink) !important;
+    }
+
+.card-body {
+    padding: 1.5rem;
+}
+
+    .card-body p strong {
+        color: var(--card-accent);
+    }
+
+a.card img {
+    transition: transform .25s ease-out;
+}
+
+a.card:hover img {
+    transform: scale(1.04);
+}
+
+.img-fluid.rounded {
+    border: 0 !important;
+    border-radius: var(--corner) !important;
+}
+
+:focus-visible, .form-control:focus {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+    box-shadow: none !important;
+}
+
+main > h1:first-child, main > .row:first-child {
+    margin-top: 2rem;
+}
+
+/* Home page */
+.full-bleed {
+    background: var(--hero);
+    color: var(--hero-ink);
+    box-shadow: 0 0 0 100vmax var(--hero);
+    clip-path: inset(0 -100vmax);
+}
+
+.hero {
+    padding-block: 4rem;
+}
+
+.hero-title {
+    font-size: clamp(3.25rem, 8.5vw, 6rem);
+    line-height: .92;
+}
+
+.hero .lead {
+    max-width: 32rem;
+    margin-block: 1.5rem 2rem;
+    font-weight: 400;
+}
+
+.poster {
+    --squint: 50%;
+    position: relative;
+    max-width: 360px;
+    margin-inline: auto;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    padding: 1.75rem;
+    background: var(--poster);
+    color: var(--poster-ink);
+    border-radius: var(--corner);
+}
+
+.poster-title {
+    margin: 0;
+    font-size: clamp(3.2rem, 15vw, 4.2rem);
+    line-height: .88;
+    position: relative;
+    z-index: 1;
+}
+
+.poster-sun {
+    position: absolute;
+    right: -12%;
+    bottom: 14%;
+    width: 66%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--poster-sun);
+}
+
+.poster-small {
+    position: absolute;
+    left: 1.75rem;
+    bottom: 1rem;
+    margin: 0;
+    font-weight: 700;
+    font-size: .95rem;
+    color: var(--poster-small);
+}
+
+.poster-squint {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: var(--squint);
+    z-index: 2;
+    backdrop-filter: grayscale(1) blur(7px);
+}
+
+.squint-label {
+    display: block;
+    text-align: center;
+    margin-block: 1rem .5rem;
+    font-weight: 600;
+}
+
+.squint-slider {
+    display: block;
+    width: min(100%, 360px);
+    margin-inline: auto;
+    direction: rtl;
+    accent-color: var(--hero-ink);
+}
+
+.checks {
+    padding-block: 4rem 5rem;
+}
+
+    .checks h2 {
+        font-size: clamp(2rem, 4vw, 3rem);
+        margin-bottom: 2rem;
+        text-wrap: balance;
+    }
+
+    .checks h3 {
+        font-size: 1.5rem;
+        margin-top: 1.25rem;
+    }
+
+.demo {
+    height: 190px;
+    overflow: hidden;
+    border-radius: var(--corner);
+    display: flex;
+}
+
+.demo-contrast span {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    font-size: 1.6rem;
+    background: var(--demo-a);
+    color: var(--demo-a-low);
+}
+
+    .demo-contrast span + span {
+        color: var(--demo-a-high);
+    }
+
+.demo-hierarchy {
+    flex-direction: column;
+    justify-content: center;
+    padding: 1.5rem;
+    line-height: 1.05;
+    background: var(--demo-b);
+    color: var(--demo-b-ink);
+}
+
+    .demo-hierarchy span:nth-child(1) {
+        font-size: 3.6rem;
+    }
+
+    .demo-hierarchy span:nth-child(2) {
+        font-size: 1.8rem;
+    }
+
+    .demo-hierarchy span:nth-child(3) {
+        font-size: 1rem;
+    }
+
+.demo-layout {
+    display: grid;
+    grid-template: 2fr 1fr / 1fr 1fr 1fr;
+    gap: .75rem;
+    padding: 1.25rem;
+    background: var(--demo-c);
+}
+
+    .demo-layout i {
+        background: var(--demo-c-ink);
+        border-radius: calc(var(--corner) / 3);
+    }
+
+        .demo-layout i:first-child {
+            grid-column: span 3;
+        }

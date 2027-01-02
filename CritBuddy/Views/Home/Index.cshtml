@@ -1,8 +1,56 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Home";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<section class="hero full-bleed">
+    <div class="row align-items-center gy-5">
+        <div class="col-lg-7">
+            <h1 class="hero-title">What do people see first?</h1>
+            <p class="lead">Upload a poster or interface design. CritBuddy critiques its contrast, hierarchy and layout, then gives you one fix for each.</p>
+            <a class="btn btn-dark btn-lg" asp-controller="Critiques" asp-action="Add">Critique my design</a>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="poster" id="poster">
+                <p class="poster-title">Late<br />Summer<br />Jazz</p>
+                <div class="poster-sun"></div>
+                <p class="poster-small">Friday 20 August, Valletta waterfront</p>
+                <div class="poster-squint"></div>
+            </div>
+            <label class="squint-label" for="squint-slider">Drag to squint. Which words disappear?</label>
+            <input class="squint-slider" type="range" id="squint-slider" min="0" max="100" value="50" />
+        </div>
+    </div>
+</section>
+
+<section class="checks">
+    <h2>Three things every critique covers</h2>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="demo demo-contrast" aria-hidden="true"><span>Read me</span><span>Read me</span></div>
+            <h3>Contrast</h3>
+            <p>Can people read it, or does it sink into the background?</p>
+        </div>
+        <div class="col-md-4">
+            <div class="demo demo-hierarchy" aria-hidden="true"><span>First</span><span>Second</span><span>Third</span></div>
+            <h3>Hierarchy</h3>
+            <p>Does the most important thing get noticed first?</p>
+        </div>
+        <div class="col-md-4">
+            <div class="demo demo-layout" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <h3>Layout</h3>
+            <p>Is everything lined up, with enough space to breathe?</p>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        const poster = document.getElementById("poster");
+        const slider = document.getElementById("squint-slider");
+
+        slider.addEventListener("input", () => {
+            poster.style.setProperty("--squint", slider.value + "%");
+        });
+    </script>
+}
